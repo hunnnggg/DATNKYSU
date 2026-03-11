@@ -1,0 +1,12 @@
+-- db_init.sql — tạo database + bảng users:
+CREATE DATABASE IF NOT EXISTS yte_so CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE yte_so;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(50) DEFAULT 'user',
+  is_active TINYINT(1) DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

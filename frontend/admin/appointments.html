@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lịch hẹn — Y Tế Số</title>
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/appointments.css?v=2" />
+</head>
+<body>
+  <script src="js/guard.js"></script>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🏥</div>
+        <div class="brand-text">
+          <div class="name">Y Tế Số</div>
+          <div class="sub">Quản trị hệ thống</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-item" href="dashboard.html">📊 Dashboard</a>
+        <a class="nav-item" href="patients.html">🧑‍🤝‍🧑 Bệnh nhân</a>
+        <a class="nav-item active" href="appointments.html">📅 Lịch hẹn</a>
+        <a class="nav-item" href="records.html">🧾 Hồ sơ khám</a>
+        <a class="nav-item" href="prescriptions.html">💊 Đơn thuốc</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="whoami">
+          <div class="dot"></div>
+          <div>
+            <div class="who-name" id="whoName">Admin</div>
+            <div class="who-role" id="whoRole">admin</div>
+          </div>
+        </div>
+        <button class="btn danger" id="logoutBtn">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Quản lý lịch hẹn</h1>
+          <p class="muted">Theo dõi, xác nhận, cập nhật và huỷ lịch hẹn</p>
+        </div>
+
+        <div class="topbar-actions appointment-actions">
+          <input
+            id="search"
+            type="search"
+            placeholder="Tìm tên bệnh nhân, bác sĩ, chuyên khoa..."
+            class="input search-input"
+          />
+          <button id="addBtn" class="btn">+ Thêm lịch</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid appointment-kpis">
+        <div class="kpi">
+          <div class="kpi-icon">📅</div>
+          <div class="kpi-meta">
+            <div class="kpi-title">Tổng lịch hẹn</div>
+            <div class="kpi-value" id="totalAppointments">—</div>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-icon">🕘</div>
+          <div class="kpi-meta">
+            <div class="kpi-title">Lịch hôm nay</div>
+            <div class="kpi-value" id="todayCount">—</div>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-icon">✅</div>
+          <div class="kpi-meta">
+            <div class="kpi-title">Đã xác nhận</div>
+            <div class="kpi-value" id="approvedCount">—</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-grid appointment-panel-grid">
+        <div class="panel appointment-panel">
+          <div class="panel-head">
+            <h2>Danh sách lịch hẹn</h2>
+            <span class="muted" id="summaryText">— lịch</span>
+          </div>
+
+          <div class="panel-body">
+            <div class="table-wrap">
+              <table class="appointments-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Bệnh nhân</th>
+                    <th>SĐT</th>
+                    <th>Bác sĩ</th>
+                    <th>Chuyên khoa</th>
+                    <th>Ngày</th>
+                    <th>Giờ</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="appointmentsTable"></tbody>
+              </table>
+            </div>
+
+            <div class="empty" id="emptyState" hidden>
+              Không có lịch hẹn nào.
+            </div>
+          </div>
+
+          <div class="panel-foot">
+            <div id="pagination" class="pagination"></div>
+            <div class="summary muted" id="footerSummary">—</div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer muted">
+        © Y Tế Số — Admin Dashboard
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal" id="appointmentModal" aria-hidden="true">
+    <div class="modal-panel modal-panel-large" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle" class="modal-title">Thêm lịch hẹn</h3>
+          <div class="muted modal-sub">Nhập thông tin lịch hẹn</div>
+        </div>
+        <button class="btn" id="modalCloseBtn" type="button">Đóng</button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="appointmentId" />
+        <input type="hidden" id="patient_id" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Bệnh nhân</label>
+            <input id="patient_name" type="text" placeholder="Tên bệnh nhân" />
+          </div>
+
+          <div class="form-group">
+            <label>Số điện thoại</label>
+            <input id="phone" type="tel" placeholder="Số điện thoại" />
+          </div>
+
+          <div class="form-group">
+  <label>Chuyên khoa</label>
+  <select id="specialty">
+    <option value="">-- Chọn chuyên khoa --</option>
+    <option value="Trung tâm Cấp cứu A9">Trung tâm Cấp cứu A9</option>
+    <option value="Trung tâm Hồi sức tích cực">Trung tâm Hồi sức tích cực</option>
+    <option value="Trung tâm Hô hấp">Trung tâm Hô hấp</option>
+    <option value="Trung tâm Huyết học & Truyền máu">Trung tâm Huyết học & Truyền máu</option>
+    <option value="Trung tâm Phẫu thuật tiêu hóa">Trung tâm Phẫu thuật tiêu hóa</option>
+    <option value="Nội tổng quát">Nội tổng quát</option>
+    <option value="Tim mạch">Tim mạch</option>
+    <option value="Nhi">Nhi</option>
+    <option value="Sản">Sản</option>
+    <option value="Da liễu">Da liễu</option>
+    <option value="Răng hàm mặt">Răng hàm mặt</option>
+    <option value="Khác">Khác</option>
+  </select>
+</div>
+
+          <div class="form-group">
+            <label>Doctor ID (tuỳ chọn)</label>
+            <input id="doctor_id" type="text" placeholder="ID bác sĩ" />
+          </div>
+
+          <div class="form-group">
+            <label>Tên bác sĩ</label>
+            <input id="doctor" type="text" placeholder="Tên bác sĩ" />
+          </div>
+
+          <div class="form-group">
+            <label>Ngày khám</label>
+            <input id="visit_date" type="date" />
+          </div>
+
+          <div class="form-group">
+  <label>Giờ khám</label>
+  <select id="time_slot">
+    <option value="">-- Chọn khung giờ --</option>
+    <option value="07:00">07:00</option>
+    <option value="09:00">09:00</option>
+    <option value="13:30">13:30</option>
+    <option value="15:00">15:00</option>
+    <option value="18:00">18:00</option>
+  </select>
+  </div>
+
+          <div class="form-group">
+            <label>Trạng thái</label>
+            <select id="status">
+              <option value="pending">Chờ xác nhận</option>
+              <option value="approved">Đã xác nhận</option>
+              <option value="cancelled">Đã huỷ</option>
+              <option value="completed">Hoàn tất</option>
+            </select>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="saveBtn" class="btn">Lưu</button>
+        <button id="cancelBtn" class="btn danger" type="button">Huỷ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/appointments.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bệnh nhân — Y Tế Số</title>
+
+  <!-- Giữ CSS chính của Dashboard để đồng bộ -->
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <!-- CSS chuyên cho trang patients -->
+  <link rel="stylesheet" href="css/patients.css" />
+</head>
+<body>
+  <!-- (tùy nếu bạn có guard.js) -->
+  <script src="js/guard.js"></script>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🏥</div>
+        <div class="brand-text">
+          <div class="name">Y Tế Số</div>
+          <div class="sub">Quản trị hệ thống</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-item" href="dashboard.html">📊 Dashboard</a>
+        <a class="nav-item active" href="patients.html">🧑‍🤝‍🧑 Bệnh nhân</a>
+        <a class="nav-item" href="appointments.html">📅 Lịch hẹn</a>
+        <a class="nav-item" href="records.html">🧾 Hồ sơ khám</a>
+        <a class="nav-item" href="prescriptions.html">💊 Đơn thuốc</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="whoami">
+          <div class="dot"></div>
+          <div>
+            <div class="who-name" id="whoName">Admin</div>
+            <div class="who-role" id="whoRole">admin</div>
+          </div>
+        </div>
+        <button class="btn danger" id="logoutBtn">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <header class="topbar patients-header">
+        <div>
+          <h1>👨‍⚕️ Danh sách bệnh nhân</h1>
+          <p class="muted">Quản lý bệnh nhân — giao diện đã đồng bộ với Dashboard</p>
+        </div>
+
+        <div class="patients-controls">
+          <input id="search" type="search" placeholder="Tìm theo tên / phone..." class="input" />
+          <button id="addBtn" class="btn primary">+ Thêm</button>
+        </div>
+      </header>
+
+      <!-- Optional KPI small -->
+      <section class="kpi-grid" aria-hidden="true" style="margin-top:6px;margin-bottom:12px">
+        <div class="kpi">
+          <div class="kpi-icon">🧑‍🤝‍🧑</div>
+          <div class="kpi-meta">
+            <div class="kpi-title">Tổng bệnh nhân</div>
+            <div class="kpi-value" id="totalPatients">—</div>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-icon">📅</div>
+          <div class="kpi-meta">
+            <div class="kpi-title">Lịch hôm nay</div>
+            <div class="kpi-value" id="todayAppointments">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN PANELS -->
+      <section class="panel-grid">
+        <!-- Left: Table -->
+        <div class="panel table-card" style="flex:1 1 70%;">
+          <div class="panel-head" style="display:flex;justify-content:space-between;align-items:center">
+            <h2 style="margin:0">Danh sách bệnh nhân</h2>
+            <div class="muted" id="summaryText">— bệnh nhân</div>
+          </div>
+
+          <div class="panel-body" style="padding-top:10px">
+            <div style="overflow:auto">
+              <table class="patients-table" style="min-width:900px">
+                <thead>
+                  <tr>
+                    <th style="width:6%">ID</th>
+                    <th style="width:28%">Họ tên</th>
+                    <th style="width:14%">Ngày sinh</th>
+                    <th style="width:10%">Giới</th>
+                    <th style="width:14%">Điện thoại</th>
+                    <th style="width:20%">Địa chỉ</th>
+                    <th style="width:8%"></th>
+                  </tr>
+                </thead>
+                <tbody id="patientsTable">
+                  <!-- rows injected by js -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="empty" id="emptyState" hidden style="margin-top:12px">
+              Không có bệnh nhân. Nhấn "Thêm" để tạo.
+            </div>
+          </div>
+
+          <div class="panel-foot" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div id="pagination" class="pagination"></div>
+            <div class="summary muted" id="footerSummary">—</div>
+          </div>
+        </div>
+
+        <!-- Right: Patient-specific panel (quick actions + stats) -->
+        <div class="panel" style="flex:1 1 28%;min-width:260px">
+          <div class="panel-head">
+            <h2>Thông tin bệnh nhân</h2>
+            <span class="muted">Chức năng & thống kê</span>
+          </div>
+
+          <div class="panel-body" id="patientSidebar">
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">
+              <div style="display:flex;gap:8px">
+                <button id="quickAddBtn" class="btn primary" title="Thêm bệnh nhân nhanh">+ Thêm</button>
+                <label class="btn" for="importCsvInput" style="cursor:pointer">Nhập CSV</label>
+                <input id="importCsvInput" type="file" accept=".csv" style="display:none" />
+              </div>
+              <button id="exportBtn" class="btn">Xuất CSV</button>
+            </div>
+
+            <div style="margin-top:8px;margin-bottom:8px">
+              <div class="muted" style="margin-bottom:6px">Tỷ lệ theo giới</div>
+              <div id="genderStats" style="display:flex;flex-direction:column;gap:8px;align-items:stretch"></div>
+            </div>
+
+            <div style="margin-top:8px;margin-bottom:8px">
+              <div class="muted" style="margin-bottom:6px">Phân bố tuổi</div>
+              <div id="ageStats" style="display:flex;flex-direction:column;gap:6px"></div>
+            </div>
+
+            <div style="margin-top:10px">
+              <div class="muted" style="margin-bottom:6px">5 bệnh nhân mới</div>
+              <ul id="recentPatients" style="list-style:none;padding-left:0;margin:0;max-height:180px;overflow:auto"></ul>
+            </div>
+
+            <div style="height:8px"></div>
+            <div class="muted" id="sidebarNote" style="font-size:13px"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer muted">
+        © Y Tế Số — Admin
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL (match ids used in js) -->
+  <div class="modal" id="patientModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <h3 id="modalTitle">Thêm bệnh nhân</h3>
+
+      <input type="hidden" id="patientId" />
+
+      <label>Họ tên</label>
+      <input id="full_name" type="text" placeholder="Họ tên" />
+
+      <label>Ngày sinh</label>
+      <input id="dob" type="date" />
+
+      <label>Giới tính</label>
+      <select id="gender">
+        <option value="">— Chọn —</option>
+        <option value="male">Nam</option>
+        <option value="female">Nữ</option>
+        <option value="other">Khác</option>
+      </select>
+
+      <label>Điện thoại</label>
+      <input id="phone" type="text" placeholder="090xxxxxxx" />
+
+      <label>Địa chỉ</label>
+      <input id="address" type="text" placeholder="Địa chỉ" />
+
+      <div class="modal-actions" style="margin-top:12px">
+        <button id="saveBtn" class="btn primary">Lưu</button>
+        <button id="cancelBtn" class="btn">Huỷ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="js/patients.js"></script>
+</body>
+</html>

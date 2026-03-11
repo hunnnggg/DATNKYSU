@@ -1,0 +1,8 @@
+venv/
+volumes/
+__pycache__/
+.vscode/
+outputs/
+node_modules/
+*.pyc
+*.log

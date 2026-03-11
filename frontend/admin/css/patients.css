@@ -1,0 +1,29 @@
+/* patients.css - bổ sung style cho trang patients (dùng chung theme dashboard) */
+
+/* layout tweaks */
+.patients-header { display:flex;justify-content:space-between;align-items:center;gap:12px }
+.patients-header h1{margin:0;font-size:20px}
+.patients-controls{display:flex;gap:10px;align-items:center}
+.table-card{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+
+.patients-table{width:100%;border-collapse:collapse;color:var(--muted);font-size:14px}
+.patients-table th, .patients-table td{padding:12px;border-bottom:1px dashed rgba(255,255,255,0.03);text-align:left;vertical-align:middle}
+.patients-table thead th{color:var(--muted); font-weight:600}
+.patients-table tbody tr:hover{background:rgba(255,255,255,0.02)}
+
+.actions .btn{margin-left:6px}
+
+/* modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,8,15,0.6);z-index:60}
+.modal[aria-hidden="false"]{display:flex}
+.modal-panel{width:480px;max-width:95%;background:linear-gradient(180deg,#0b1220,#0f1724);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 18px 50px rgba(0,0,0,0.6)}
+.modal-panel h3{margin:0 0 12px}
+.modal-panel label{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+.modal-panel input, .modal-panel select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01);color:#fff;margin-top:6px}
+
+/* small responsive */
+@media(max-width:880px){
+  .sidebar{display:none}
+  .main{padding:18px}
+  .controls input{min-width:140px}
+}

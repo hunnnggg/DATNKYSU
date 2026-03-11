@@ -1,0 +1,450 @@
+:root{
+  --card2: #1e293b;
+  --stroke: rgba(148,163,184,.25);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --header-bg: #0f172a;
+  --header-bg-2: #111827;
+}
+
+/* sửa toàn bộ vùng header phía trên */
+.appointment-header,
+.appointments-header,
+.page-header,
+.section-header,
+.header-bar,
+.top-header,
+.title-bar{
+  background: linear-gradient(180deg, var(--header-bg), var(--header-bg-2)) !important;
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+
+/* nếu khối trên đang dùng flex */
+.appointment-header,
+.appointments-header,
+.page-header,
+.section-header,
+.header-bar,
+.top-header,
+.title-bar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* khối chữ bên trái */
+.appointment-header h1,
+.appointments-header h1,
+.page-header h1,
+.section-header h1,
+.header-bar h1,
+.top-header h1,
+.title-bar h1,
+.appointment-header h2,
+.appointments-header h2,
+.page-header h2,
+.section-header h2,
+.header-bar h2,
+.top-header h2,
+.title-bar h2,
+.appointment-header h3,
+.appointments-header h3,
+.page-header h3,
+.section-header h3,
+.header-bar h3,
+.top-header h3,
+.title-bar h3{
+  margin: 0;
+  color: #f8fafc !important;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.appointment-header p,
+.appointments-header p,
+.page-header p,
+.section-header p,
+.header-bar p,
+.top-header p,
+.title-bar p,
+.appointment-header .text-muted,
+.appointments-header .text-muted,
+.page-header .text-muted,
+.section-header .text-muted,
+.header-bar .text-muted,
+.top-header .text-muted,
+.title-bar .text-muted{
+  margin: 6px 0 0;
+  color: #94a3b8 !important;
+}
+
+/* nhóm tìm kiếm + nút */
+.appointment-actions{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* ô tìm kiếm */
+.search-input{
+  min-width: 360px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(148,163,184,.22);
+  background: #1e293b;
+  color: #f8fafc;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+}
+
+.search-input::placeholder{
+  color: #94a3b8;
+}
+
+.search-input:focus{
+  border-color: rgba(34,197,94,.35);
+  box-shadow: 0 0 0 4px rgba(34,197,94,.12);
+}
+
+/* nút thêm lịch - bắt nhiều kiểu class thường gặp */
+.btn-add,
+.btn-create,
+.btn-new,
+.add-btn,
+.add-appointment,
+.appointment-actions .btn,
+.appointment-actions button{
+  padding: 11px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(34,197,94,.26);
+  background: linear-gradient(180deg, rgba(30,41,59,.98), rgba(15,23,42,.98));
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+.btn-add:hover,
+.btn-create:hover,
+.btn-new:hover,
+.add-btn:hover,
+.add-appointment:hover,
+.appointment-actions .btn:hover,
+.appointment-actions button:hover{
+  filter: brightness(1.08);
+}
+
+/* phần còn lại của bạn giữ nguyên */
+.appointment-kpis{
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.appointment-panel-grid{
+  grid-template-columns: 1fr;
+}
+
+.appointment-panel{
+  min-height: 520px;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.08),
+    rgba(255,255,255,.05)
+  ) !important;
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.table-wrap{
+  width: 100%;
+  overflow-x: auto;
+  background: transparent;
+  border-radius: 14px;
+}
+
+.appointments-table{
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+  background: transparent;
+}
+
+.appointments-table th,
+.appointments-table td{
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--stroke);
+  vertical-align: middle;
+  background: transparent;
+}
+
+.appointments-table th{
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.appointments-table td{
+  color: var(--text);
+  font-size: 14px;
+}
+
+.appointments-table tbody tr{
+  background: rgba(255,255,255,.02);
+}
+
+.appointments-table tbody tr:hover{
+  background: rgba(34,197,94,.08);
+}
+
+.panel-foot{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+
+.pagination{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.page-btn{
+  min-width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--stroke);
+  background: var(--card2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.page-btn.active{
+  background: rgba(34,197,94,.18);
+  border-color: rgba(34,197,94,.30);
+}
+
+.empty{
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px dashed var(--stroke);
+  border-radius: 14px;
+  color: var(--muted);
+  text-align: center;
+  background: rgba(255,255,255,.03);
+}
+
+.badge-status{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 110px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge-confirmed{
+  color: #86efac;
+  background: rgba(34,197,94,.16);
+  border: 1px solid rgba(34,197,94,.28);
+}
+
+.badge-cancelled{
+  color: #fca5a5;
+  background: rgba(239,68,68,.14);
+  border: 1px solid rgba(239,68,68,.26);
+}
+
+.badge-pending{
+  color: #fde68a;
+  background: rgba(245,158,11,.12);
+  border: 1px solid rgba(245,158,11,.24);
+}
+
+.badge-completed{
+  color: #93c5fd;
+  background: rgba(59,130,246,.14);
+  border: 1px solid rgba(59,130,246,.24);
+}
+
+.row-actions{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-action{
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--stroke);
+  background: var(--card2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.btn-action:hover{
+  filter: brightness(1.08);
+}
+
+.btn-approve{
+  background: rgba(34,197,94,.16);
+  border-color: rgba(34,197,94,.28);
+}
+
+.btn-edit{
+  background: rgba(59,130,246,.14);
+  border-color: rgba(59,130,246,.24);
+}
+
+.btn-delete{
+  background: rgba(239,68,68,.12);
+  border-color: rgba(239,68,68,.26);
+}
+
+.modal{
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,.55);
+  z-index: 1000;
+}
+
+.modal[aria-hidden="false"]{
+  display: flex;
+}
+
+.modal-panel-large{
+  width: 100%;
+  max-width: 900px;
+  border-radius: 18px;
+  border: 1px solid var(--stroke);
+  background: #111827;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.modal-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--stroke);
+  background: #0f172a;
+}
+
+.modal-title{
+  margin: 0;
+  color: #f8fafc;
+}
+
+.modal-sub{
+  margin-top: 4px;
+  color: #94a3b8;
+}
+
+.modal-body{
+  padding: 18px;
+  background: #111827;
+}
+
+.form-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-group{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.full{
+  grid-column: 1 / -1;
+}
+
+.form-group label{
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.form-group input,
+.form-group select{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148,163,184,.35);
+  background: #1e293b;
+  color: #f8fafc;
+  outline: none;
+}
+
+.form-group input::placeholder{
+  color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+  border-color: rgba(34,197,94,.45);
+  box-shadow: 0 0 0 4px rgba(34,197,94,.12);
+  background: #243244;
+}
+
+.modal-actions{
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0 18px 18px;
+  background: #111827;
+}
+
+.panel{
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.08),
+    rgba(255,255,255,.05)
+  ) !important;
+}
+
+@media (max-width: 1100px){
+  .appointment-kpis{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px){
+  .appointment-actions{
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .search-input{
+    min-width: 100%;
+  }
+
+  .appointment-kpis{
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid{
+    grid-template-columns: 1fr;
+  }
+}

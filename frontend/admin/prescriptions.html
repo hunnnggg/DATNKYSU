@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Đơn thuốc — Y Tế Số</title>
+
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/prescriptions.css" />
+</head>
+<body>
+  <script src="js/guard.js"></script>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🏥</div>
+        <div class="brand-text">
+          <div class="name">Y Tế Số</div>
+          <div class="sub">Quản trị hệ thống</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-item" href="dashboard.html">📊 Dashboard</a>
+        <a class="nav-item" href="patients.html">🧑‍🤝‍🧑 Bệnh nhân</a>
+        <a class="nav-item" href="appointments.html">📅 Lịch hẹn</a>
+        <a class="nav-item" href="records.html">🧾 Hồ sơ khám</a>
+        <a class="nav-item active" href="prescriptions.html">💊 Đơn thuốc</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="whoami">
+          <div class="dot"></div>
+          <div>
+            <div class="who-name" id="whoName">BS Nguyễn</div>
+            <div class="who-role" id="whoRole">bác sĩ</div>
+          </div>
+        </div>
+        <button class="btn danger" id="logoutBtn">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>💊 Đơn thuốc</h1>
+          <p class="muted">Tạo, lưu, in đơn thuốc — có sẵn template cho thuốc, liều, tần suất</p>
+        </div>
+
+        <div class="topbar-actions prescription-top-actions">
+          <button id="printBtn" class="btn">In đơn</button>
+          <button id="saveBtn" class="btn primary">Lưu đơn</button>
+        </div>
+      </header>
+
+      <section class="prescription-grid">
+        <!-- Thông tin bệnh nhân -->
+        <div class="card meta-card">
+          <div class="card-head">
+            <strong>Thông tin đơn thuốc</strong>
+            <div class="muted">Bệnh nhân và bác sĩ kê đơn</div>
+          </div>
+
+          <div class="card-body">
+            <div class="row">
+              <label for="patient_code">Mã bệnh nhân</label>
+              <input id="patient_code" class="panel-input" placeholder="VD: BN0001" />
+
+              <label for="pres_date">Ngày</label>
+              <input id="pres_date" class="panel-input" type="date" />
+            </div>
+
+            <div class="row">
+              <label for="patient_name">Họ tên</label>
+              <input id="patient_name" class="panel-input" placeholder="Tên bệnh nhân" />
+
+              <label for="patient_age">Tuổi</label>
+              <input id="patient_age" class="panel-input short-input" type="number" min="0" />
+            </div>
+
+            <div class="row">
+              <label for="patient_phone">SĐT</label>
+              <input id="patient_phone" class="panel-input" placeholder="09xxxxxxxx" />
+
+              <label for="doctor_name">Bác sĩ</label>
+              <input id="doctor_name" class="panel-input" placeholder="VD: BS Nguyễn Văn A" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Chi tiết thuốc -->
+        <div class="card meds-card">
+          <div class="card-head card-head-space">
+            <div>
+              <strong>Chi tiết thuốc</strong>
+              <div class="muted">Danh sách thuốc, liều dùng, tần suất</div>
+            </div>
+
+            <div class="med-actions-top">
+              <button id="addMedBtn" class="btn">Thêm thuốc</button>
+              <button id="clearMedsBtn" class="btn">Xoá tất cả</button>
+            </div>
+          </div>
+
+          <div class="card-body meds-body">
+            <div class="meds-table" id="medsTable">
+              <!-- JS render row thuốc -->
+            </div>
+
+            <div class="row notes-row">
+              <label for="rx_notes">Ghi chú riêng</label>
+              <textarea id="rx_notes" class="panel-input" placeholder="Ghi chú dùng thuốc, dị ứng, lưu ý đặc biệt..." rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nhà thuốc -->
+        <div class="card pharm-card full">
+          <div class="card-head">
+            <strong>Nhà thuốc và lưu ý phát thuốc</strong>
+            <div class="muted">Thông tin phát thuốc cho bệnh nhân</div>
+          </div>
+
+          <div class="card-body">
+            <div class="row">
+              <label for="pharmacy_name">Nhà thuốc</label>
+              <input id="pharmacy_name" class="panel-input" placeholder="Tên nhà thuốc" />
+
+              <label for="dispense_days">Số ngày cấp</label>
+              <input id="dispense_days" class="panel-input short-input" type="number" min="0" />
+            </div>
+
+            <div class="row row-top">
+              <label for="pharm_notes">Ghi chú phát thuốc</label>
+              <textarea id="pharm_notes" class="panel-input" placeholder="Hướng dẫn nhận thuốc, thời điểm uống, bảo quản..." rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer muted">
+        © Y Tế Số — Đơn thuốc
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/prescriptions.js"></script>
+</body>
+</html>

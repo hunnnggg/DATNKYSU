@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hồ sơ khám — Y Tế Số</title>
+
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/records.css" />
+</head>
+<body>
+  <script src="js/guard.js"></script>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🏥</div>
+        <div class="brand-text">
+          <div class="name">Y Tế Số</div>
+          <div class="sub">Quản trị hệ thống</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-item" href="dashboard.html">📊 Dashboard</a>
+        <a class="nav-item" href="patients.html">🧑‍🤝‍🧑 Bệnh nhân</a>
+        <a class="nav-item" href="appointments.html">📅 Lịch hẹn</a>
+        <a class="nav-item active" href="records.html">🧾 Hồ sơ khám</a>
+        <a class="nav-item" href="prescriptions.html">💊 Đơn thuốc</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="whoami">
+          <div class="dot"></div>
+          <div>
+            <div class="who-name" id="whoName">BS Nguyễn</div>
+            <div class="who-role" id="whoRole">bác sĩ</div>
+          </div>
+        </div>
+        <button class="btn danger" id="logoutBtn">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>🧾 Cập nhật hồ sơ khám</h1>
+          <p class="muted">Form ngắn gọn theo quy trình lâm sàng (Hành chính → Assessment → Plan)</p>
+        </div>
+
+        <div class="topbar-actions records-top-actions">
+          <button id="printBtn" class="btn">In phiếu</button>
+          <button id="saveRecordBtn" class="btn primary">Lưu hồ sơ</button>
+        </div>
+      </header>
+
+      <section class="record-grid">
+        <!-- Thông tin hành chính -->
+        <div class="card admin-card">
+          <div class="card-head">
+            <strong>Thông tin hành chính</strong>
+            <div class="muted">Nhập nhanh theo mã BN / lượt khám</div>
+          </div>
+
+          <div class="card-body">
+            <div class="row">
+              <label for="code_bn">Mã BN</label>
+              <input id="code_bn" class="panel-input" placeholder="VD: BN000123" />
+
+              <label for="code_visit">Mã lượt khám</label>
+              <input id="code_visit" class="panel-input" placeholder="VD: LK2401-01" />
+            </div>
+
+            <div class="row">
+              <label for="visit_date">Ngày khám</label>
+              <div class="date-wrapper">
+                <input id="visit_date" class="panel-input" type="date" />
+                <span class="date-icon">📅</span>
+              </div>
+            </div>
+
+            <div class="row">
+              <label for="full_name">Họ tên</label>
+              <input id="full_name" class="panel-input" placeholder="Nguyễn Văn A" />
+
+              <label for="age">Tuổi</label>
+              <input id="age" class="panel-input short-input" type="number" min="0" />
+            </div>
+
+            <div class="row">
+              <label for="gender">Giới</label>
+              <select id="gender" class="panel-input fancy-select" required>
+                <option value="" disabled selected hidden>— Chọn giới —</option>
+                <option value="male">Nam</option>
+                <option value="female">Nữ</option>
+                <option value="other">Khác</option>
+                <option value="unknown">Không rõ</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label for="department">Khoa</label>
+              <select id="department" class="panel-input fancy-select" required>
+                <option value="" disabled selected hidden>— Chọn chuyên khoa —</option>
+              </select>
+
+              <label for="phone">Số điện thoại</label>
+              <input id="phone" class="panel-input" placeholder="09xxxxxxxx" />
+            </div>
+
+            <div class="row">
+              <label for="doctor">Bác sĩ phụ trách</label>
+              <input id="doctor" class="panel-input" placeholder="VD: BS Nguyễn B" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Đánh giá & Xử trí -->
+        <div class="card assessment-card">
+          <div class="card-head">
+            <strong>Đánh giá & Xử trí</strong>
+            <div class="muted">Chẩn đoán ngắn + triage + kế hoạch</div>
+          </div>
+
+          <div class="card-body">
+            <label for="assessment">Đánh giá (Assessment)</label>
+            <input id="assessment" class="panel-input" placeholder="VD: Viêm họng / Nhiễm siêu vi / RL tiêu hóa..." />
+
+            <div class="row">
+              <label for="triage">Triage</label>
+              <select id="triage" class="panel-input fancy-select triage-select" required>
+                <option value="" disabled selected hidden>— Chọn triage —</option>
+                <option value="followup">Theo dõi ngoại trú</option>
+                <option value="admit">Nhập viện</option>
+                <option value="refer">Chuyển viện</option>
+                <option value="urgent">Cần xử trí khẩn</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label for="refer_to">Khoa gợi ý / chuyển</label>
+              <select id="refer_to" class="panel-input fancy-select">
+                <option value="" disabled selected hidden>— Chọn chuyển —</option>
+              </select>
+            </div>
+
+            <label for="plan">Kế hoạch xử trí (Plan)</label>
+            <textarea id="plan" class="panel-input" rows="5" placeholder="VD: XN máu, kê đơn, theo dõi..."></textarea>
+          </div>
+        </div>
+
+        <!-- Dặn dò -->
+        <div class="card advice-card full">
+          <div class="card-head">
+            <strong>Dặn dò</strong>
+            <div class="muted">Ghi ngắn gọn, rõ việc theo dõi và tái khám</div>
+          </div>
+
+          <div class="card-body">
+            <label for="advice">Hướng dẫn / Dặn dò</label>
+            <textarea id="advice" class="panel-input" rows="4" placeholder="VD: uống đủ nước, tái khám nếu nặng..."></textarea>
+
+            <label for="notes">Ghi chú bổ sung</label>
+            <textarea id="notes" class="panel-input" rows="3" placeholder="Ghi chú khác..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer muted">
+        © Y Tế Số — Hồ sơ khám
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/records.js"></script>
+</body>
+</html>

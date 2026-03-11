@@ -1,0 +1,254 @@
+:root{
+  --accent: #16a34a;
+  --muted: #94a3b8;
+  --text: #f8fafc;
+  --panel: #0f172a;
+  --panel-2: #111827;
+  --input-bg: #1e293b;
+  --input-bg-focus: #243244;
+  --stroke: rgba(148,163,184,.28);
+  --shadow-soft: 0 10px 30px rgba(2,6,23,.38);
+}
+
+/* grid */
+.prescription-grid{
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 20px;
+  margin-top: 14px;
+}
+
+.prescription-grid .full{
+  grid-column: 1 / -1;
+}
+
+/* topbar actions */
+.prescription-top-actions{
+  display: flex;
+  gap: 8px;
+}
+
+/* card */
+.card{
+  background: linear-gradient(180deg, rgba(15,23,42,.96), rgba(17,24,39,.96));
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(148,163,184,.14);
+}
+
+.card-head{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+.card-head .muted{
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card-head-space{
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.med-actions-top{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* body + row */
+.card-body{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row{
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.row-top{
+  align-items: flex-start;
+}
+
+.row label{
+  min-width: 120px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+/* input style giống form đẹp bạn gửi */
+.panel-input,
+.card-body input[type="text"],
+.card-body input[type="number"],
+.card-body input[type="date"],
+.card-body input[type="datetime-local"],
+.card-body select,
+.card-body textarea{
+  flex: 1;
+  width: 100%;
+  min-width: 140px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--stroke);
+  background: var(--input-bg);
+  color: var(--text);
+  outline: none;
+  transition: .18s ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.02);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.panel-input::placeholder,
+.card-body input::placeholder,
+.card-body textarea::placeholder{
+  color: #94a3b8;
+}
+
+.panel-input:focus,
+.card-body input:focus,
+.card-body select:focus,
+.card-body textarea:focus{
+  border-color: rgba(34,197,94,.45);
+  box-shadow: 0 0 0 4px rgba(34,197,94,.12);
+  background: var(--input-bg-focus);
+}
+
+.short-input{
+  max-width: 120px;
+}
+
+/* meds */
+.meds-body{
+  gap: 12px;
+}
+
+.meds-table{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+/* mỗi thuốc 1 hàng đẹp như card mini */
+.med-row{
+  display: grid;
+  grid-template-columns: 1.4fr 180px 180px 120px 46px;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(30,41,59,.92), rgba(15,23,42,.92));
+  border: 1px solid rgba(148,163,184,.12);
+}
+
+.med-row .med-name{ grid-column: 1 / 2; }
+.med-row .med-dosage{ grid-column: 2 / 3; }
+.med-row .med-freq{ grid-column: 3 / 4; }
+.med-row .med-days{ grid-column: 4 / 5; }
+.med-row .med-actions{
+  grid-column: 5 / 6;
+  text-align: center;
+}
+
+.med-row input,
+.med-row select{
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: #22314a;
+  color: #f8fafc;
+  font-size: 13px;
+  outline: none;
+}
+
+.med-row input:focus,
+.med-row select:focus{
+  border-color: rgba(34,197,94,.45);
+  box-shadow: 0 0 0 4px rgba(34,197,94,.12);
+  background: #2a3b57;
+}
+
+/* nút xóa thuốc */
+.med-row .btn-mini{
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(239,68,68,.25);
+  background: rgba(239,68,68,.12);
+  color: #fca5a5;
+  cursor: pointer;
+}
+
+.med-row .btn-mini:hover{
+  filter: brightness(1.08);
+}
+
+/* textarea */
+textarea.panel-input{
+  resize: vertical;
+  min-height: 90px;
+}
+
+.notes-row label{
+  align-self: flex-start;
+  padding-top: 10px;
+}
+
+/* responsive */
+@media (max-width: 1000px){
+  .prescription-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .med-row{
+    grid-template-columns: 1fr;
+  }
+
+  .med-row .med-name,
+  .med-row .med-dosage,
+  .med-row .med-freq,
+  .med-row .med-days,
+  .med-row .med-actions{
+    grid-column: auto;
+  }
+
+  .med-row .med-actions{
+    justify-self: end;
+  }
+}
+
+@media (max-width: 700px){
+  .row{
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .row label{
+    min-width: 100%;
+  }
+
+  .short-input{
+    max-width: 100%;
+  }
+
+  .card-head-space{
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .med-actions-top{
+    width: 100%;
+  }
+}

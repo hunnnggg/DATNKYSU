@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard - Y Tế Số</title>
+
+  <!-- Base + Page CSS -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- Guard: bắt buộc admin -->
+  <script src="js/guard.js"></script>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🏥</div>
+        <div class="brand-text">
+          <div class="name">Y Tế Số</div>
+          <div class="sub">Quản trị hệ thống</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-item active" href="dashboard.html">📊 Dashboard</a>
+        <a class="nav-item" href="patients.html">🧑‍🤝‍🧑 Bệnh nhân</a>
+        <a class="nav-item" href="appointments.html">📅 Lịch hẹn</a>
+        <a class="nav-item" href="records.html">🧾 Hồ sơ khám</a>
+        <a class="nav-item" href="prescriptions.html">💊 Đơn thuốc</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="whoami">
+          <div class="dot"></div>
+          <div>
+            <div class="who-name" id="whoName">Admin</div>
+            <div class="who-role" id="whoRole">admin</div>
+          </div>
+        </div>
+        <button class="btn danger" id="logoutBtn">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="muted">Tổng quan hoạt động hệ thống</p>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="pill" id="serverStatus">● API: checking...</div>
+          <button class="btn" id="refreshBtn">Làm mới</button>
+        </div>
+      </header>
+
+      <!-- KPI -->
+      <section class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-icon">🧑‍🤝‍🧑</div>
+          <div class="kpi-meta">
+            <div class="kpi-title">Tổng bệnh nhân</div>
+            <div class="kpi-value" id="totalPatients">—</div>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-icon">🧑‍⚕️</div>
+          <div class="kpi-meta">
+            <div class="kpi-title">Tổng bác sĩ</div>
+            <div class="kpi-value" id="totalDoctors">—</div>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-icon">📅</div>
+          <div class="kpi-meta">
+            <div class="kpi-title">Tổng lịch hẹn</div>
+            <div class="kpi-value" id="totalAppointments">—</div>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-icon">🗓️</div>
+          <div class="kpi-meta">
+            <div class="kpi-title">Lịch hôm nay</div>
+            <div class="kpi-value" id="todayAppointments">—</div>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-icon">🧾</div>
+          <div class="kpi-meta">
+            <div class="kpi-title">Tổng lượt khám</div>
+            <div class="kpi-value" id="totalVisits">—</div>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-icon">💊</div>
+          <div class="kpi-meta">
+            <div class="kpi-title">Tổng đơn thuốc</div>
+            <div class="kpi-value" id="totalPrescriptions">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHART (placeholder) -->
+      <section class="panel-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Lịch hẹn 7 ngày gần nhất</h2>
+            <span class="muted">Chart.js (tuỳ chọn)</span>
+          </div>
+          <div class="panel-body">
+            <canvas id="chartAppointments" height="120"></canvas>
+            <div class="hint">Nếu chưa dùng Chart.js thì vẫn OK — phần KPI vẫn chạy.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Hoạt động gần đây</h2>
+            <span class="muted">Placeholder</span>
+          </div>
+          <div class="panel-body">
+            <ul class="recent">
+              <li>• Bạn có thể hiển thị 5 lịch hẹn mới nhất</li>
+              <li>• Hoặc 5 đơn thuốc mới nhất</li>
+              <li>• Hoặc log hoạt động</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer muted">
+        © Y Tế Số — Admin Dashboard
+      </footer>
+    </main>
+  </div>
+
+  <!-- Optional Chart.js -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

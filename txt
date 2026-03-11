@@ -1,0 +1,27 @@
+cd "C:\Users\phamq\OneDrive\Desktop\ĐỒ ÁN KĨ SƯ"
+python -m venv venv
+venv\Scripts\Activate.ps1
+
+pip install streamlit langchain langchain-community langchain-milvus langchain-ollama python-docx pymilvus
+
+
+
+
+ollama pull nomic-embed-text
+pip install -U streamlit
+streamlit run medical_streamlit_app.py
+python seed_medical_kb_docx.py
+
+venv\Scripts\Activate.ps1
+cd "C:\Users\phamq\OneDrive\Desktop\ĐỒ ÁN KĨ SƯ\backend"
+npm start
+cd "C:\Users\phamq\OneDrive\Desktop\ĐỒ ÁN KĨ SƯ\"
+
+npm install dotenv
+
+http://localhost:3000/index.html
+
+& "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqldump.exe" -u root -p yte_so > yte_so_backup.sql
+git remote SET-URL origin https://github.com/hunnnggg/DATNKYSU.git
+venv\Scripts\Activate.ps1
+uvicorn backend.ai_api:app --host 127.0.0.1 --port 8000 --reload

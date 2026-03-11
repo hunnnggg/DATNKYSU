@@ -1,0 +1,53 @@
+TEST 50 CÂU HỎI Y TẾ (RAG)
+==============================
+
+01. Bệnh khớp thường gây đau ở những vị trí nào và đau kiểu gì (đau khi vận động hay đau cả lúc nghỉ)?
+02. Làm sao phân biệt viêm khớp với thoái hóa khớp qua triệu chứng buổi sáng và khi vận động?
+03. Khi bị đau khớp kèm sưng nóng đỏ, có phải dấu hiệu viêm khớp cấp không?
+04. Người bị bệnh khớp nên làm xét nghiệm gì (CRP, RF, Anti-CCP, acid uric…) để tìm nguyên nhân?
+05. Đau khớp kèm sốt có nguy hiểm không và khi nào cần đi viện ngay?
+06. Cảm cúm khác cảm lạnh ở điểm nào (sốt, đau nhức, thời gian bệnh)?
+07. Khi bị cúm, dấu hiệu nào gợi ý có biến chứng viêm phổi?
+08. Cúm có cần dùng kháng sinh không? Khi nào mới cần?
+09. Người bị cúm nên chăm sóc tại nhà thế nào để hạ sốt an toàn?
+10. Tiêm vắc-xin cúm có giúp giảm mức độ nặng và biến chứng không?
+11. COVID-19 thường có những triệu chứng nào hay gặp nhất hiện nay (sốt, ho, đau họng, mất mùi…)?
+12. Khi nào nên test COVID (test nhanh/PCR) và test nhanh âm tính có chắc chắn không?
+13. COVID khác cúm ở điểm nào để tự nhận biết ban đầu?
+14. Dấu hiệu nguy hiểm của COVID cần đi cấp cứu là gì (khó thở, SpO2 thấp…)?
+15. Sau COVID bị mệt kéo dài/ho dai dẳng có phải “hậu COVID” không, nên làm gì?
+16. Động kinh có những dạng cơn nào (co giật toàn thân, vắng ý thức, cơn khu trú)?
+17. Làm sao phân biệt cơn động kinh với ngất do tụt huyết áp?
+18. Người xung quanh cần sơ cứu thế nào khi thấy ai đó lên cơn co giật?
+19. Sau một cơn co giật lần đầu, cần làm xét nghiệm gì (điện não, MRI/CT…)?
+20. Những yếu tố nào dễ kích hoạt cơn động kinh (thiếu ngủ, rượu bia, stress)?
+21. Sỏi thận gây đau kiểu gì và đau lan đi đâu (hông lưng, xuống bẹn)?
+22. Triệu chứng nào gợi ý sỏi thận kèm biến chứng nguy hiểm (sốt, tiểu mủ, bí tiểu)?
+23. Sỏi thận nên làm siêu âm hay CT để chẩn đoán chính xác hơn?
+24. Khi nào sỏi thận có thể tự ra và khi nào cần can thiệp (tán sỏi/nội soi)?
+25. Người từng bị sỏi thận nên ăn uống thế nào để giảm tái phát (uống nước, muối, oxalat)?
+26. Sốt xuất huyết thường có những dấu hiệu sớm nào (sốt cao, đau hốc mắt, phát ban…)?
+27. Dấu hiệu cảnh báo sốt xuất huyết chuyển nặng là gì (đau bụng, nôn nhiều, chảy máu…)?
+28. Sốt xuất huyết có được dùng ibuprofen/aspirin để hạ sốt không?
+29. Khi sốt xuất huyết, xét nghiệm nào quan trọng để theo dõi (tiểu cầu, hematocrit)?
+30. Làm sao phân biệt sốt xuất huyết với cúm/COVID trong những ngày đầu?
+31. Tăng huyết áp thường không triệu chứng—vậy đo huyết áp bao nhiêu là cao?
+32. Khi nào gọi là cơn tăng huyết áp cấp cứu và cần đi viện ngay?
+33. Nhức đầu/chóng mặt có phải luôn do tăng huyết áp không?
+34. Chế độ ăn nào giúp hạ huyết áp tốt (giảm muối, DASH, hạn chế rượu)?
+35. Thuốc huyết áp nên uống lúc nào và có được tự ý ngừng khi thấy “đỡ” không?
+36. Tiêu chảy do virus khác tiêu chảy do nhiễm khuẩn ở điểm nào (sốt, phân máu, đau quặn)?
+37. Tiêu chảy bao lâu thì được xem là kéo dài và cần đi khám?
+38. Dấu hiệu mất nước nguy hiểm ở người lớn/trẻ em khi tiêu chảy là gì?
+39. Khi tiêu chảy có nên nhịn ăn không và nên ăn/uống gì?
+40. Khi nào tiêu chảy cần dùng kháng sinh hoặc xét nghiệm phân?
+41. Trầm cảm khác “buồn chán bình thường” ở điểm nào và kéo dài bao lâu thì đáng lo?
+42. Dấu hiệu trầm cảm thường gặp (mất ngủ, chán ăn, mất hứng thú…) là gì?
+43. Khi nào trầm cảm cần gặp bác sĩ ngay (ý nghĩ tự hại, tuyệt vọng nặng)?
+44. Điều trị trầm cảm gồm những phương pháp nào (tâm lý trị liệu, thuốc, lối sống)?
+45. Người thân nên hỗ trợ người trầm cảm như thế nào để không làm họ áp lực hơn?
+46. U xơ cổ tử cung (hoặc u xơ tử cung) thường gây triệu chứng gì (rong kinh, đau bụng, thiếu máu…)?
+47. U xơ có ảnh hưởng đến khả năng mang thai không và khi nào cần phẫu thuật?
+48. Ung thư dạ dày có những dấu hiệu sớm nào dễ bị bỏ qua (đầy bụng, sụt cân, thiếu máu)?
+49. Ho kéo dài, ho ra máu, sụt cân… có phải dấu hiệu gợi ý ung thư phổi không?
+50. Làm sao phân biệt viêm phổi với viêm phế quản (sốt, khó thở, đau ngực, nghe phổi)?

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang chủ - Y tế số</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- CSS riêng -->
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="d-flex flex-wrap align-items-center gap-3 text-white">
+        <span><i class="fa-solid fa-phone"></i> Tổng đài: <b>1900.888.866</b></span>
+        <span><i class="fa-solid fa-location-dot"></i> Địa chỉ: 78 Giải Phóng, Hà Nội</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a class="topbar-link" href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a class="topbar-link" href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a class="topbar-link" href="#"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top main-nav">
+    <div class="container">
+
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <div class="brand-badge">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <div class="brand-text">
+          <div class="fw-bold">Y TẾ SỐ</div>
+          <small class="opacity-75">Digital Healthcare</small>
+        </div>
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu -->
+      <div class="collapse navbar-collapse nav-right" id="navbarMain">
+
+
+        <!-- Menu + underline trượt -->
+        <ul id="navMenu" class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2 nav-underline-wrap">
+          <span id="navUnderline" class="nav-underline"></span>
+
+          <li class="nav-item"><a class="nav-link active" href="#home">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#ai">Trợ lí AI</a></li>
+          <li class="nav-item"><a class="nav-link" href="#specialty">Đặt lịch khám</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lookup">Tra thông tin bệnh nhân</a></li>
+        </ul>
+
+        <!-- Search -->
+        <form class="nav-search ms-lg-3" role="search">
+          <input class="nav-search-input" type="search" placeholder="Từ khóa tìm kiếm..." aria-label="Search">
+          <button class="nav-search-btn" type="submit" aria-label="Tìm kiếm">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner động -->
+  <header id="home" class="hero">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+      </div>
+
+      <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="hero-slide hero-slide-1">
+            <div class="container">
+              <div class="row align-items-center">
+                <div class="col-lg-7">
+                  <div class="hero-card">
+                    <span class="hero-badge"><i class="fa-solid fa-bell"></i> Thông báo</span>
+                    <h1>Khám & tư vấn theo yêu cầu</h1>
+                    <p>
+                      Nền tảng y tế số giúp đặt lịch nhanh, quản lý hồ sơ bệnh nhân,
+                      tra cứu kết quả xét nghiệm và hỗ trợ tư vấn bằng Trợ lý AI.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                      <a class="btn btn-warning" href="#specialty"><i class="fa-regular fa-calendar"></i> Đặt lịch
+                        khám</a>
+                      <!-- ✅ đổi: bấm AI nhảy đến section AI (ảnh 2) -->
+                      <a class="btn btn-outline-light" href="#ai">
+                        <i class="fa-solid fa-robot"></i> Trợ lí AI
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-5 d-none d-lg-block">
+                  <div class="hero-illustration">
+                    <i class="fa-solid fa-hospital"></i>
+                    <div class="mt-2 fw-semibold">Chăm sóc sức khỏe toàn diện</div>
+                    <small class="opacity-75">Nhanh chóng • An toàn • Hiện đại</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="hero-slide hero-slide-2">
+            <div class="container">
+              <div class="row align-items-center">
+                <div class="col-lg-7">
+                  <div class="hero-card">
+                    <span class="hero-badge"><i class="fa-solid fa-shield-heart"></i> Hồ sơ sức khỏe điện tử</span>
+                    <h1>Tra cứu & quản lý thông tin bệnh nhân</h1>
+                    <p>
+                      Bác sĩ/y tá có thể cập nhật chẩn đoán, đơn thuốc, lịch sử khám.
+                      Người bệnh tra cứu mọi thông tin rõ ràng trên một hệ thống.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                      <!-- ✅ đổi: bỏ cập nhật hồ sơ -> thay bằng Trợ lí AI -->
+                      <a class="btn btn-warning" href="#ai">
+                        <i class="fa-solid fa-robot"></i> Trợ lí AI
+                      </a>
+                      <a class="btn btn-outline-light" href="#lookup"><i class="fa-solid fa-magnifying-glass"></i> Tra
+                        cứu hồ sơ</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-5 d-none d-lg-block">
+                  <div class="hero-illustration">
+                    <i class="fa-solid fa-file-waveform"></i>
+                    <div class="mt-2 fw-semibold">Dữ liệu tập trung</div>
+                    <small class="opacity-75">Bảo mật • Đồng bộ • Dễ dùng</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <div class="hero-slide hero-slide-3">
+            <div class="container">
+              <div class="row align-items-center">
+                <div class="col-lg-7">
+                  <div class="hero-card">
+                    <span class="hero-badge"><i class="fa-solid fa-stethoscope"></i> Chuyên khoa</span>
+                    <h1>Hệ thống chuyên khoa đa dạng</h1>
+                    <p>
+                      Điều phối khám theo chuyên khoa, phân luồng thông minh,
+                      hỗ trợ đặt lịch theo bác sĩ và khung giờ phù hợp.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                      <a class="btn btn-warning" href="#specialty"><i class="fa-solid fa-layer-group"></i> Xem chuyên
+                        khoa</a>
+                      <a class="btn btn-outline-light" href="#specialty"><i class="fa-regular fa-calendar-check"></i>
+                        Đặt lịch ngay</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-5 d-none d-lg-block">
+                  <div class="hero-illustration">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <div class="mt-2 fw-semibold">Đội ngũ chuyên gia</div>
+                    <small class="opacity-75">Uy tín • Tận tâm • Chuyên sâu</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+
+    <!-- Quick actions dưới banner -->
+    <section class="quick-actions">
+      <div class="container">
+        <div class="quick-box">
+          <a href="/dkdn.html" class="quick-item" aria-label="Đăng ký / Đăng nhập">
+            <div class="quick-ic"><i class="fa-solid fa-user-shield"></i></div>
+            <div>
+              <div class="quick-title">Đăng ký / Đăng nhập</div>
+              <div class="quick-sub">Quản trị hệ thống (Admin/Bác sĩ)</div>
+            </div>
+          </a>
+
+          <a href="#specialty" class="quick-item">
+            <div class="quick-ic"><i class="fa-regular fa-calendar"></i></div>
+            <div>
+              <div class="quick-title">Đặt lịch khám</div>
+              <div class="quick-sub">Đặt lịch online trên website</div>
+            </div>
+          </a>
+
+          <!-- ✅ đổi: Hỏi đáp cùng AI -> nhảy tới section AI (ảnh 2) -->
+          <a href="#ai" class="quick-item">
+            <div class="quick-ic"><i class="fa-solid fa-robot"></i></div>
+            <div>
+              <div class="quick-title">Trợ lí AI</div>
+              <div class="quick-sub">Tư vấn sức khỏe thông minh</div>
+            </div>
+          </a>
+
+          <a href="#lookup" class="quick-item">
+            <div class="quick-ic"><i class="fa-solid fa-vial-circle-check"></i></div>
+            <div>
+              <div class="quick-title">Tra cứu thông tin</div>
+              <div class="quick-sub">Tra cứu hồ sơ, kết quả</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- Giới thiệu -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <h2 class="section-title">Trí - Đức - Chuyên tâm<br><span class="text-green">Vươn tầm Thế giới</span></h2>
+          <p class="section-desc">
+            Hệ thống hỗ trợ quản lý bệnh nhân, đặt lịch khám, theo dõi điều trị và tư vấn sức khỏe.
+            Mục tiêu: tối ưu trải nghiệm người bệnh và hỗ trợ đội ngũ y tế vận hành hiệu quả.
+          </p>
+          <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-success" href="#specialty"><i class="fa-regular fa-calendar-check"></i> Đặt lịch</a>
+            <a class="btn btn-outline-success" href="#specialty"><i class="fa-solid fa-layer-group"></i> Xem chuyên
+              khoa</a>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="info-card">
+            <div class="info-row">
+              <div class="info-ic"><i class="fa-solid fa-user-shield"></i></div>
+              <div>
+                <div class="fw-bold">Bảo mật dữ liệu</div>
+                <div class="text-muted">Phân quyền theo vai trò, theo dõi lịch sử chỉnh sửa</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-ic"><i class="fa-solid fa-bolt"></i></div>
+              <div>
+                <div class="fw-bold">Nhanh & tiện lợi</div>
+                <div class="text-muted">Đặt lịch, quản lý hồ sơ, tra cứu tức thì</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-ic"><i class="fa-solid fa-hand-holding-medical"></i></div>
+              <div>
+                <div class="fw-bold">Chăm sóc toàn diện</div>
+                <div class="text-muted">Gợi ý sàng lọc và hỗ trợ theo dõi điều trị</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Trợ lý ảo AI (ảnh 2) -->
+  <section id="ai" class="section section-soft">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <div class="ai-card">
+            <div class="ai-badge"><i class="fa-solid fa-robot"></i> Trợ lý ảo AI</div>
+            <h2 class="section-title mb-2">Tư vấn sức khỏe thông minh</h2>
+            <p class="section-desc">
+              Trợ lý AI hỗ trợ: gợi ý câu hỏi khai thác triệu chứng, cảnh báo dấu hiệu nguy hiểm,
+              nhắc lịch tái khám, hướng dẫn chăm sóc tại nhà (không thay thế bác sĩ).
+            </p>
+
+            <div class="ai-actions">
+              <div class="ai-pill"><i class="fa-solid fa-circle-check"></i> Gợi ý chẩn đoán sơ bộ</div>
+              <div class="ai-pill"><i class="fa-solid fa-circle-check"></i> Tư vấn chăm sóc</div>
+              <div class="ai-pill"><i class="fa-solid fa-circle-check"></i> Nhắc lịch tái khám</div>
+              <div class="ai-pill"><i class="fa-solid fa-circle-check"></i> Hỗ trợ phân luồng chuyên khoa</div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap mt-3">
+              <!-- nếu bạn muốn vẫn mở trang riêng trolyai.html thì giữ -->
+              <a class="btn btn-success" href="/frontend/trolyai.html">
+                <i class="fa-solid fa-robot"></i> Mở Trợ lí AI
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="ai-visual">
+            <div class="ai-visual-box">
+              <div class="ai-visual-ic"><i class="fa-solid fa-comments"></i></div>
+              <div>
+                <div class="fw-bold">Ví dụ hội thoại</div>
+                <small class="text-muted">“Bạn đang đau ở đâu? Có sốt không?…”</small>
+              </div>
+            </div>
+
+            <div class="ai-visual-box">
+              <div class="ai-visual-ic"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <div>
+                <div class="fw-bold">Cảnh báo nguy hiểm</div>
+                <small class="text-muted">Gợi ý đi khám/cấp cứu khi có dấu hiệu nặng</small>
+              </div>
+            </div>
+
+            <div class="ai-visual-box">
+              <div class="ai-visual-ic"><i class="fa-solid fa-notes-medical"></i></div>
+              <div>
+                <div class="fw-bold">Kết nối hồ sơ</div>
+                <small class="text-muted">Tổng hợp lịch sử khám, thuốc, xét nghiệm</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Chuyên khoa -->
+  <section id="specialty" class="section">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-2">
+        <div>
+          <h2 class="section-title">Chuyên khoa</h2>
+          <p class="section-desc mb-0">Chăm sóc sức khỏe toàn diện cho gia đình bạn</p>
+        </div>
+        <a href="./datlich.html" class="btn btn-outline-success"><i class="fa-regular fa-calendar"></i> Đặt lịch theo
+          khoa</a>
+      </div>
+
+      <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+          <div class="specialty-list">
+            <a class="specialty-item" href="#"><span>Trung tâm Cấp cứu A9</span><i
+                class="fa-solid fa-arrow-right"></i></a>
+            <a class="specialty-item" href="#"><span>Trung tâm Hồi sức tích cực</span><i
+                class="fa-solid fa-arrow-right"></i></a>
+            <a class="specialty-item" href="#"><span>Trung tâm Hô hấp</span><i class="fa-solid fa-arrow-right"></i></a>
+            <a class="specialty-item" href="#"><span>Trung tâm Huyết học & Truyền máu</span><i
+                class="fa-solid fa-arrow-right"></i></a>
+            <a class="specialty-item" href="#"><span>Trung tâm Phẫu thuật tiêu hóa</span><i
+                class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="specialty-media">
+            <div class="spec-photo spec-photo-main">
+              <div class="spec-photo-overlay">
+                <div class="fw-bold">Hình ảnh minh hoạ</div>
+                <small>Chẩn đoán • Xét nghiệm • Điều trị</small>
+              </div>
+            </div>
+            <div class="spec-photo spec-photo-sub">
+              <div class="spec-photo-overlay">
+                <div class="fw-bold">Nhi khoa</div>
+                <small>Chăm sóc trẻ em</small>
+              </div>
+            </div>
+          </div>
+          <small class="text-muted d-block mt-2">*Bạn có thể thay ảnh thật bằng hình trong thư mục /imgs</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tra thông tin bệnh nhân (GIỮ NGUYÊN) -->
+  <section id="lookup" class="section section-soft">
+    <div class="container">
+      <h2 class="section-title">Tra thông tin bệnh nhân</h2>
+      <p class="section-desc">Nhập mã hồ sơ và số điện thoại để tra cứu (bệnh nhân chỉ được xem).</p>
+
+      <div class="lookup-box">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-5">
+            <label class="form-label">Mã hồ sơ</label>
+            <input id="lookup_code" class="form-control" type="text" placeholder="VD: HS000123" />
+          </div>
+          <div class="col-md-5">
+            <label class="form-label">Số điện thoại</label>
+            <input id="lookup_phone" class="form-control" type="tel" placeholder="VD: 09xxxxxxxx" />
+          </div>
+          <div class="col-md-2 d-grid">
+            <button id="btnLookupGo" type="button" class="btn btn-success">
+              <i class="fa-solid fa-magnifying-glass"></i> Tra cứu
+            </button>
+          </div>
+        </div>
+
+        <div class="lookup-result mt-4">
+          <div class="text-muted">
+            *Sau khi tra cứu sẽ chuyển sang trang hồ sơ để xem chi tiết.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="footer-brand d-flex align-items-center gap-2">
+            <div class="brand-badge">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+              <div class="fw-bold text-white">Y TẾ SỐ</div>
+              <small class="text-white-50">Digital Healthcare</small>
+            </div>
+          </div>
+
+          <div class="footer-info mt-3">
+            <div><i class="fa-solid fa-location-dot"></i> 78 Giải Phóng, Kim Liên, Hà Nội</div>
+            <div><i class="fa-solid fa-phone"></i> Tổng đài: 1900.888.866</div>
+            <div><i class="fa-solid fa-headset"></i> Hotline: 096.985.1616</div>
+            <div><i class="fa-regular fa-clock"></i> Giờ làm việc: T2–T6 (07:00–20:00), T7–CN (07:00–17:00)</div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <h6 class="footer-title">Liên kết nhanh</h6>
+          <div class="footer-links">
+            <a href="#about">Về chúng tôi</a>
+            <a href="#specialty">Đơn vị chuyên khoa</a>
+            <a href="#specialty">Đặt lịch khám</a>
+            <!-- ✅ đồng bộ: nhảy tới AI -->
+            <a href="#ai">Trợ lí AI</a>
+            <a href="#lookup">Tra cứu thông tin</a>
+          </div>
+        </div>
+
+        <div class="col-lg-3">
+          <h6 class="footer-title">Kết nối</h6>
+          <div class="footer-social">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+
+          <div class="footer-note mt-3">
+            <small class="text-white-50">
+              © 2026 Y tế số. Thiết kế giao diện trang chủ theo yêu cầu.
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <hr class="footer-hr my-4" />
+      <div class="text-white-50 small">
+        Chịu trách nhiệm nội dung: Phòng CNTT & Chuyển đổi số
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating actions -->
+  <div class="fab-stack">
+    <a class="fab fab-auth" href="/dkdn.html" title="Đăng ký / Đăng nhập" aria-label="Đăng ký / Đăng nhập">
+      <i class="fa-solid fa-user"></i>
+    </a>
+
+    <!-- vẫn mở trang trolyai.html như bạn đang làm -->
+    <a class="fab fab-chat" href="/trolyai.html" title="Trợ lí AI" aria-label="Trợ lí AI">
+      <i class="fa-solid fa-comment-dots"></i>
+    </a>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS riêng -->
+  <script src="js/index.js"></script>
+
+</body>
+
+</html>

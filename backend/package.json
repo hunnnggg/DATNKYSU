@@ -1,0 +1,22 @@
+{
+  "name": "do-an-ki-su",
+  "version": "1.0.0",
+  "description": "Backend API cho he thong y te so",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.16.2"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
